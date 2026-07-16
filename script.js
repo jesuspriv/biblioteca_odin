@@ -3,6 +3,8 @@ const btnClose = document.querySelector("#btn-close");
 const btnSubmit = document.querySelector("#btn-submit");
 const miDialogo = document.querySelector('dialog');
 const bookForm = document.querySelector("#book-form");
+
+
 btnModal.addEventListener('click',  () =>{
     miDialogo.showModal()
 })
@@ -24,18 +26,25 @@ bookForm.addEventListener('submit', (e) => {
 
 let myLibrary = [];
 
-function Book(title, author, pages, read) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-  this.id = crypto.randomUUID();
+class Book{
+    constructor(title, author, pages, read){
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+    this.id = crypto.randomUUID();
+    }
+
+    toggleRead(){
+    this.read = !this.read;
+    }
+
 }
 
-Book.prototype.toggleRead = function() {
-  this.read = !this.read;
 
-};
+//function Book(title, author, pages, read) {}
+
+
 
 function addBookToLibrary(title, author, pages, read) {
   const newBook = new Book(title, author, pages, read);
