@@ -13,21 +13,24 @@
         <button id="btn-close">X</button>
         <h2>Registrar Nuevo Libro</h2>
 
-    <form id="book-form" method="dialog">
+    <form id="book-form" novalidate>
         
         <div class="form-group">
             <label Sartfor="titulo">Título del libro:</label>
             <input type="text" id="titulo" name="titulo" required placeholder="Ej. Cien años de soledad">
+            <span class="error" id="errorTitulo"></span>
         </div>
 
         <div class="form-group">
             <label for="autor">Autor:</label>
             <input type="text" id="autor" name="autor" required placeholder="Ej. Gabriel García Márquez">
+            <span class="error" id="errorAuthor"></span>
         </div>
 
         <div class="form-group">
             <label for="paginas">Número de páginas:</label>
-            <input type="number" id="paginas" name="paginas" min="1" required placeholder="Ej. 496">
+            <input type="number" id="paginas" name="paginas" min="10" required placeholder="Ej. 496">
+            <span class="error" id="errorPaginas"></span>
         </div>
 
         <div class="form-group checkbox-group">
