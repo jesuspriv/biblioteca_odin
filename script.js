@@ -5,24 +5,60 @@ const miDialogo = document.querySelector('dialog');
 const bookForm = document.querySelector("#book-form");
 
 
+
+
 btnModal.addEventListener('click',  () =>{
     miDialogo.showModal()
-})
+});
+
 btnClose.addEventListener('click',  () =>{
     miDialogo.close()
-})
-bookForm.addEventListener('submit', (e) => {
+});
+
+bookForm.addEventListener("submit", (e) => {
+
     e.preventDefault();
 
-    const title = document.querySelector("#titulo").value;
-    const author = document.querySelector("#autor").value;
-    const pages = document.querySelector("#paginas").value;
-    const read = document.querySelector("#leido").checked;
-    
-    addBookToLibrary(title, author, pages, read);
+    document.querySelectorAll(".error")
+        .forEach(el => el.textContent = "");
+
+    const title = document.querySelector("#titulo");
+    const author = document.querySelector("#autor");
+    const pages = document.querySelector("#paginas");
+    const read = document.querySelector("#leido");
+
+    let formularioValido = true;
+
+    if (!title.checkValidity()) {
+        formularioValido = false;
+        document.getElementById("errorTitulo").textContent =
+            "Introduce un título";
+    }
+
+    if (!author.checkValidity()) {
+        formularioValido = false;
+        document.getElementById("errorAuthor").textContent =
+            "Introduce un autor";
+    }
+
+    if (!pages.checkValidity()) {
+        formularioValido = false;
+        document.getElementById("errorPaginas").textContent =
+            "Número de páginas inválido";
+    }
+
+    if (!formularioValido) return;
+
+    addBookToLibrary(
+        title.value,
+        author.value,
+        pages.value,
+        read.checked
+    );
+
     displayBooks();
     miDialogo.close();
-})
+});
 
 let myLibrary = [];
 

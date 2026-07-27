@@ -196,7 +196,26 @@ dialog h2 {
     align-items: center;
     gap: 0.5rem;
 }
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+}
 
+.error {
+    display: block;
+    margin-top: 0.35rem;
+    min-height: 1.1rem;
+    color: #c0392b;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.form-group input:invalid {
+    border-color: #e74c3c;
+}
+
+.form-group input:focus:invalid {
+    border-color: #c0392b;
+}
 .checkbox-group input[type="checkbox"] {
     width: 16px;
     height: 16px;
